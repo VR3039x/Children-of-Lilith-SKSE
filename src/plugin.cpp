@@ -25,7 +25,8 @@ namespace
 			return;
 		}
 
-		auto sink   = std::make_shared<spdlog::sinks::basic_file_sink_mt>((*logsFolder / std::format("{}.log", kPluginName)).string(), true);
+		const auto logPath = (*logsFolder / (std::string{ kPluginName } + ".log")).string();
+		auto       sink    = std::make_shared<spdlog::sinks::basic_file_sink_mt>(logPath, true);
 		auto logger = std::make_shared<spdlog::logger>("log", std::move(sink));
 		spdlog::set_default_logger(std::move(logger));
 		spdlog::set_level(spdlog::level::trace);

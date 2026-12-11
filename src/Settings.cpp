@@ -1,5 +1,13 @@
 #include "Settings.h"
 
+// Not in the PCH on purpose; see PCH.h.
+#include <algorithm>
+#include <cctype>
+#include <chrono>
+#include <cstdlib>
+#include <fstream>
+#include <thread>
+
 namespace
 {
 	std::mutex        g_mutex;

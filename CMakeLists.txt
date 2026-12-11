@@ -76,6 +76,9 @@ target_include_directories(${PROJECT_NAME}
     PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
+# The PCH is mandatory: CommonLibSSE-NG's generated plugin translation unit depends on it to bring
+# in <functional> and the rest of the std library. Keep src/PCH.h small; <format> and <thread> are
+# deliberately not in it, because every heavy header multiplies into the .pch file.
 target_precompile_headers(${PROJECT_NAME}
     PRIVATE
         src/PCH.h)

@@ -2,6 +2,10 @@
 
 #include "Settings.h"
 
+// Not in the PCH on purpose; see PCH.h.
+#include <algorithm>
+#include <cctype>
+
 namespace
 {
 	struct RaceEntry
@@ -165,7 +169,7 @@ void Races::LogFormOverrides()
 	}
 }
 
-Races::Verdict Races::Classify(const RE::Actor* a_actor)
+Races::Verdict Races::Classify(RE::Actor* a_actor)
 {
 	Verdict v{};
 	if (!a_actor) {
@@ -173,7 +177,7 @@ Races::Verdict Races::Classify(const RE::Actor* a_actor)
 		return v;
 	}
 
-	const auto* race = a_actor->GetRace();
+	auto* race = a_actor->GetRace();
 	if (!race) {
 		v.raceEdid = v.baseRaceEdid = "<null race>"s;
 		return v;
@@ -184,7 +188,7 @@ Races::Verdict Races::Classify(const RE::Actor* a_actor)
 		v.raceName = n;
 	}
 
-	if (const auto* base = a_actor->GetActorBase()) {
+	if (auto* base = a_actor->GetActorBase()) {
 		v.baseRaceEdid = EdidOf(base->GetRace());
 	}
 

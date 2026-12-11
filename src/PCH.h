@@ -10,24 +10,23 @@
 #	define NOMINMAX
 #endif
 
+// This file is the mandatory precompiled header. CommonLibSSE-NG's generated
+// __<Project>Plugin.cpp depends on it to bring in <functional> and the rest of the std library,
+// so it cannot simply be dropped: without a PCH, REL/Version.h fails on std::greater.
+//
+// Keep it small. Every heavy header here multiplies into the .pch file, and a 700 MB pch on a
+// nearly full drive is what stalls the compiler. <format> and <thread> are deliberately NOT
+// included; they belong in the translation unit that uses them.
 #include <RE/Skyrim.h>
 #include <SKSE/SKSE.h>
 
 #include <spdlog/sinks/basic_file_sink.h>
 
-#include <algorithm>
-#include <array>
 #include <atomic>
-#include <cctype>
-#include <chrono>
-#include <cstdlib>
 #include <filesystem>
-#include <format>
-#include <fstream>
 #include <mutex>
 #include <string>
 #include <string_view>
-#include <thread>
 #include <unordered_map>
 #include <vector>
 

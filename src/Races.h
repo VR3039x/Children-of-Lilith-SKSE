@@ -28,8 +28,9 @@ namespace Races
 	// pattern, so the log states what the classifier can actually see.
 	void Install();
 
-	// Pure read. Main thread only; call through AddTask.
-	[[nodiscard]] Verdict Classify(const RE::Actor* a_actor);
+	// Pure read, but not const: Actor::HasKeywordString and TESNPC::GetRace are non-const
+	// engine accessors, so a const pointer cannot call them. Main thread only; call through AddTask.
+	[[nodiscard]] Verdict Classify(RE::Actor* a_actor);
 
 	// Logs one consolidated block for the player. Used at data load and after a load game.
 	void AuditPlayer(const char* a_when);
