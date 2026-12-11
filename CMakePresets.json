@@ -1,0 +1,60 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "architecture": {
+        "value": "x64",
+        "strategy": "set"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "/permissive- /Zc:preprocessor /EHsc -DWIN32_LEAN_AND_MEAN -DNOMINMAX -DUNICODE -D_UNICODE",
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static-md",
+        "VCPKG_HOST_TRIPLET": "x64-windows-static-md",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
+      }
+    },
+    {
+      "name": "se",
+      "inherits": "base",
+      "displayName": "Skyrim SE 1.5.97 only"
+    },
+    {
+      "name": "flatrim",
+      "inherits": "base",
+      "displayName": "Skyrim SE + AE in one DLL",
+      "cacheVariables": {
+        "SKYRIM_AE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "se",
+      "configurePreset": "se",
+      "configuration": "Release",
+      "displayName": "Build SE 1.5.97 (Release)"
+    },
+    {
+      "name": "se-debug",
+      "configurePreset": "se",
+      "configuration": "Debug",
+      "displayName": "Build SE 1.5.97 (Debug)"
+    },
+    {
+      "name": "flatrim",
+      "configurePreset": "flatrim",
+      "configuration": "Release",
+      "displayName": "Build SE + AE (Release)"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "children-of-lilith-skse",
+  "version-string": "0.1.0",
+  "description": "Children of Lilith: native script replacement (CommonLibSSE-NG).",
+  "dependencies": [
+    "spdlog",
+    "directxtk",
+    "rapidcsv"
+  ]
+}

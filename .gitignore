@@ -1,0 +1,21 @@
+# Matched by shape, not by name, so the names of local-only files are never published.
+/*.md
+!/README.md
+!/THIRD-PARTY-NOTICES.md
+
+# Vendored dependency, restored by the user. Never committed.
+lib/
+node_modules/
+
+# Build output and local artefacts
+build/
+dist/
+archive/
+_publish/
+.vs/
+out/
+
+# Logs
+*.log
+*.err
+*.user
